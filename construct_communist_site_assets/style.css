@@ -1,0 +1,149 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --sidebar-width: 16.25vw;
+  --sidebar-min: 190px;
+  --sidebar-max: 300px;
+  --page-bg: #393939;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--page-bg);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 2;
+  inset: 0 auto 0 0;
+  width: clamp(var(--sidebar-min), var(--sidebar-width), var(--sidebar-max));
+  height: 100vh;
+  background: #b52425 url("assets/sidebar.webp") left top / 100% 100% no-repeat;
+}
+
+.soviet-star {
+  position: absolute;
+  top: 2.2%;
+  left: 12%;
+  width: 94%;
+  max-width: 276px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(3px 5px 2px rgba(0,0,0,.38));
+}
+
+.about {
+  position: absolute;
+  top: 36.5%;
+  left: 30%;
+  width: 39%;
+  max-width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  margin-left: clamp(var(--sidebar-min), var(--sidebar-width), var(--sidebar-max));
+  background: var(--page-bg) url("assets/background.webp") center center / cover fixed no-repeat;
+}
+
+.masthead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 2.1vh 12.5% 0 10.2%;
+}
+
+.header-copy {
+  display: block;
+  width: min(43vw, 700px);
+  height: auto;
+  margin-top: 10.4vh;
+  object-fit: contain;
+}
+
+.construct-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(88px, 10.2vw, 166px);
+  height: auto;
+  margin-top: 2.2vh;
+  margin-right: 0;
+  object-fit: contain;
+}
+
+.coming-soon {
+  position: absolute;
+  top: 39.1%;
+  left: 50%;
+  width: min(25vw, 400px);
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.coming-soon img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --sidebar-width: 118px;
+    --sidebar-min: 118px;
+    --sidebar-max: 118px;
+  }
+
+  .soviet-star {
+    left: -8%;
+    top: 1%;
+    width: 125%;
+  }
+
+  .about {
+    top: 225px;
+    left: 15%;
+    width: 64%;
+  }
+
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 15px 0 20px;
+    gap: 20px;
+  }
+
+  .header-copy {
+    width: 90%;
+    margin-top: 22px;
+  }
+
+  .construct-icon {
+    width: 64px;
+    margin: 0 0 0 auto;
+  }
+
+  .coming-soon {
+    top: 57%;
+    width: min(72%, 280px);
+  }
+
+  .page {
+    background-attachment: scroll;
+  }
+}
