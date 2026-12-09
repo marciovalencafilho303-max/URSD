@@ -1,16 +1,14 @@
 // script.js — Construct Communist landing page
-// Página estática: pequenos ajustes de layout conforme o viewport.
-
 (() => {
   const page = document.querySelector(".page");
   const sidebar = document.querySelector(".sidebar");
 
-  function syncLayout() {
-    const compact = window.innerWidth <= 760;
-    page.dataset.layout = compact ? "compact" : "wide";
-    sidebar.dataset.layout = compact ? "compact" : "wide";
+  function updateLayout() {
+    const mode = window.matchMedia("(max-width: 760px)").matches ? "compact" : "wide";
+    page.dataset.layout = mode;
+    sidebar.dataset.layout = mode;
   }
 
-  window.addEventListener("resize", syncLayout, { passive: true });
-  syncLayout();
+  updateLayout();
+  window.addEventListener("resize", updateLayout, { passive: true });
 })();

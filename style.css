@@ -3,11 +3,10 @@
 }
 
 :root {
-  --charcoal: #393939;
-  --red: #b52425;
-  --red-dark: #a91f20;
-  --yellow: #f0c23b;
-  --title-red: #a93639;
+  --sidebar-width: 16.25vw;
+  --sidebar-min: 190px;
+  --sidebar-max: 300px;
+  --page-bg: #393939;
 }
 
 html, body {
@@ -19,185 +18,132 @@ html, body {
 body {
   min-height: 100vh;
   overflow-x: hidden;
-  background: var(--charcoal);
-  color: #111;
-  font-family: "Courier New", Courier, monospace;
+  background: var(--page-bg);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .sidebar {
   position: fixed;
   z-index: 2;
   inset: 0 auto 0 0;
-  width: 16.25vw;
-  min-width: 190px;
-  max-width: 300px;
-  background: linear-gradient(90deg, #b12627 0%, #b12627 83%, #a92122 100%);
-  box-shadow: inset -2px 0 rgba(0,0,0,.08);
+  width: clamp(var(--sidebar-min), var(--sidebar-width), var(--sidebar-max));
+  height: 100vh;
+  background: #b52425 url("assets/sidebar.webp") left top / 100% 100% no-repeat;
 }
 
-.sidebar-mark {
+.soviet-star {
   position: absolute;
-  top: 11px;
-  left: 12px;
-  width: min(19vw, 310px);
-  min-width: 245px;
-  height: 245px;
-  filter: drop-shadow(3px 5px 2px rgba(0,0,0,.42));
+  top: 2.2%;
+  left: 12%;
+  width: 94%;
+  max-width: 276px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(3px 5px 2px rgba(0,0,0,.38));
 }
 
-.sidebar-mark svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.sidebar-mark .star { fill: #e20d0c; }
-.sidebar-mark .sickle { fill: none; stroke: #f2d51c; stroke-width: 17; stroke-linecap: round; }
-.sidebar-mark .hammer { fill: #f2d51c; }
-.sidebar-mark .sickle-handle { fill: none; stroke: #f2d51c; stroke-width: 10; stroke-linecap: round; }
-
-.side-label {
+.about {
   position: absolute;
-  top: 34.1%;
+  top: 36.5%;
   left: 30%;
-  color: #f2c63c;
-  font: 46px/1 Arial, Helvetica, sans-serif;
-  letter-spacing: .2px;
+  width: 39%;
+  max-width: 150px;
+  height: auto;
+  object-fit: contain;
 }
 
 .page {
   position: relative;
   min-height: 100vh;
-  margin-left: clamp(190px, 16.25vw, 300px);
-  background: #393939;
+  margin-left: clamp(var(--sidebar-min), var(--sidebar-width), var(--sidebar-max));
+  background: var(--page-bg) url("assets/background.webp") center center / cover fixed no-repeat;
 }
 
 .masthead {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 112px 11.8% 0 11.7%;
+  padding: 2.1vh 12.5% 0 10.2%;
 }
 
-.intro h1 {
-  margin: 0 0 1px;
-  color: var(--title-red);
-  font-size: clamp(25px, 2.7vw, 43px);
-  line-height: 1.05;
-  font-weight: 400;
-  letter-spacing: 1px;
-}
-
-.intro p {
-  margin: 0;
-  color: var(--yellow);
-  font-size: clamp(14px, 1.45vw, 22px);
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.app-icon {
-  flex: 0 0 auto;
-  width: clamp(105px, 11vw, 182px);
-  margin-top: -70px;
-  margin-right: 0;
-  filter: drop-shadow(2px 4px 3px rgba(0,0,0,.38));
-}
-
-.app-icon svg {
+.header-copy {
   display: block;
-  width: 100%;
+  width: min(43vw, 700px);
   height: auto;
+  margin-top: 10.4vh;
+  object-fit: contain;
+}
+
+.construct-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(88px, 10.2vw, 166px);
+  height: auto;
+  margin-top: 2.2vh;
+  margin-right: 0;
+  object-fit: contain;
 }
 
 .coming-soon {
   position: absolute;
-  top: 39.3%;
+  top: 39.1%;
   left: 50%;
-  width: 440px;
-  max-width: 70%;
+  width: min(25vw, 400px);
   transform: translateX(-50%);
-  text-align: center;
-  color: rgba(0,0,0,.64);
-}
-
-.coming-soon p {
-  margin: 0;
-  font-size: clamp(27px, 3vw, 43px);
-  line-height: 1.3;
-  letter-spacing: 1px;
-  font-weight: 400;
-}
-
-.face {
-  position: relative;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  gap: 28px;
-  height: 100px;
-  margin-top: 22px;
-  font-family: Arial, sans-serif;
-  font-weight: 700;
-  font-size: 32px;
-  transform: rotate(8deg);
+  align-items: center;
 }
 
-.face .eye:first-child { transform: rotate(8deg); }
-.face .eye:nth-child(2) { font-size: 34px; line-height: 25px; }
-.face .mouth {
-  position: absolute;
-  top: 43px;
-  left: 50%;
-  font-size: 0;
-  width: 100px;
-  height: 7px;
-  background: rgba(0,0,0,.62);
-  transform: translateX(-50%) rotate(13deg);
+.coming-soon img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 @media (max-width: 760px) {
-  .sidebar {
-    width: 118px;
-    min-width: 118px;
+  :root {
+    --sidebar-width: 118px;
+    --sidebar-min: 118px;
+    --sidebar-max: 118px;
   }
-  .sidebar-mark {
-    left: -22px;
-    top: 8px;
-    min-width: 185px;
-    width: 185px;
-    height: 185px;
+
+  .soviet-star {
+    left: -8%;
+    top: 1%;
+    width: 125%;
   }
-  .side-label {
+
+  .about {
     top: 225px;
-    left: 18px;
-    font-size: 30px;
+    left: 15%;
+    width: 64%;
   }
-  .page {
-    margin-left: 118px;
-    min-height: 100vh;
-  }
+
   .masthead {
-    padding: 54px 18px 0 24px;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 15px 0 20px;
+    gap: 20px;
   }
-  .intro h1 {
-    font-size: clamp(20px, 5vw, 30px);
+
+  .header-copy {
+    width: 90%;
+    margin-top: 22px;
   }
-  .intro p {
-    white-space: normal;
-    font-size: clamp(11px, 2.6vw, 15px);
+
+  .construct-icon {
+    width: 64px;
+    margin: 0 0 0 auto;
   }
-  .app-icon {
-    width: 76px;
-    margin: 25px 0 0 auto;
-  }
+
   .coming-soon {
-    top: 53%;
-    width: 100%;
-    max-width: 95%;
+    top: 57%;
+    width: min(72%, 280px);
   }
-  .coming-soon p {
-    font-size: clamp(24px, 6vw, 34px);
+
+  .page {
+    background-attachment: scroll;
   }
 }
