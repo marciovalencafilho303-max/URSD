@@ -1,0 +1,191 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --sidebar-width: 14vw;
+  --sidebar-min: 160px;
+  --sidebar-max: 235px;
+  --page-bg: #393939;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--page-bg);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 2;
+  inset: 0 auto 0 0;
+  width: clamp(var(--sidebar-min), var(--sidebar-width), var(--sidebar-max));
+  height: 100vh;
+  background: #b52425 url("assets/sidebar.webp") left top / 100% 100% no-repeat;
+}
+
+.soviet-star {
+  position: absolute;
+  top: 2.2%;
+  left: 12%;
+  width: 78%;
+  max-width: 215px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(3px 5px 2px rgba(0,0,0,.38));
+}
+
+.about {
+  position: absolute;
+  top: 36.5%;
+  left: 30%;
+  width: 32%;
+  max-width: 115px;
+  height: auto;
+  object-fit: contain;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  margin-left: clamp(var(--sidebar-min), var(--sidebar-width), var(--sidebar-max));
+  background: var(--page-bg) url("assets/background.webp") center center / cover fixed no-repeat;
+}
+
+.masthead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 2.1vh 12.5% 0 9.5%;
+}
+
+.header-copy {
+  display: block;
+  width: min(34vw, 550px);
+  height: auto;
+  margin-top: 9vh;
+  object-fit: contain;
+}
+
+.construct-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(68px, 7.5vw, 122px);
+  height: auto;
+  margin-top: 2.5vh;
+  margin-right: 0;
+  object-fit: contain;
+}
+
+.coming-soon {
+  position: absolute;
+  top: 39.1%;
+  left: 50%;
+  width: min(19vw, 310px);
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.coming-soon img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Links clicáveis com aumento suave ao passar o cursor. */
+.brand-link {
+  display: block;
+  flex: 0 0 auto;
+  line-height: 0;
+  text-decoration: none;
+  transition: transform 160ms ease, filter 160ms ease;
+  transform-origin: center;
+}
+.brand-link:hover,
+.brand-link:focus-visible {
+  transform: scale(1.08);
+  filter: brightness(1.08) drop-shadow(0 3px 5px rgba(0, 0, 0, .35));
+}
+.brand-link:focus-visible {
+  outline: 1px solid rgba(242, 198, 60, .8);
+  outline-offset: 5px;
+}
+.name-link {
+  width: min(34vw, 550px);
+  margin-top: 9vh;
+}
+.name-link .header-copy {
+  width: 100%;
+  margin-top: 0;
+}
+.icon-link {
+  width: clamp(68px, 7.5vw, 122px);
+  margin-top: 2.5vh;
+}
+.icon-link .construct-icon {
+  width: 100%;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --sidebar-width: 118px;
+    --sidebar-min: 118px;
+    --sidebar-max: 118px;
+  }
+
+  .soviet-star {
+    left: -8%;
+    top: 1%;
+    width: 125%;
+  }
+
+  .about {
+    top: 225px;
+    left: 15%;
+    width: 64%;
+  }
+
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 15px 0 20px;
+    gap: 20px;
+  }
+
+  .name-link {
+    width: 78%;
+    margin-top: 22px;
+  }
+  .header-copy {
+    width: 100%;
+    margin-top: 0;
+  }
+  .icon-link {
+    width: 54px;
+    margin: 0 0 0 auto;
+  }
+  .construct-icon {
+    width: 100%;
+    margin: 0;
+  }
+
+  .coming-soon {
+    top: 57%;
+    width: min(62%, 230px);
+  }
+
+  .page {
+    background-attachment: scroll;
+  }
+}
